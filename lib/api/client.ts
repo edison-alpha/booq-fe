@@ -7,7 +7,9 @@ import type { Problem } from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3400";
 
-export const signInUrl = () => `${BASE}/api/auth/google/start`;
+/** The server sends people back to the page that started sign-in, when it is on its allowed list. */
+export const signInUrl = () =>
+  `${BASE}/api/auth/google/start${typeof window === "undefined" ? "" : `?app=${encodeURIComponent(window.location.origin)}`}`;
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (mockEnabled()) return mockRequest<T>(path, init);

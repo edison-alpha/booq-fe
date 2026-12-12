@@ -3,18 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { toast } from "sonner";
-import { useUpdateIntegration } from "@/lib/api/resources";
 import { useUi } from "@/lib/stores/ui-store";
 import { Button, IconButton } from "@/components/button/button";
 import { Icon } from "@/components/icon/icon";
 import { Logo } from "@/components/icon/logo";
 import { Segmented } from "@/components/tabs/segmented";
-import { Toggle } from "@/components/toggle/toggle";
 import { Card } from "@/components/card/card";
 import type { Item } from "@/modules/Integrations/@types/type";
 import { LOGO, PANEL_TABS } from "@/modules/Integrations/utils/constant";
 import { UsedBy } from "@/modules/Integrations/components/used-by";
+import { Connector } from "@/modules/Integrations/components/connector";
 
 export function Panel({
   x,
@@ -26,15 +24,8 @@ export function Panel({
   detailLink?: boolean;
 }) {
   const router = useRouter();
-  const upd = useUpdateIntegration();
   const openModal = useUi((u) => u.openModal);
   const [tab, setTab] = useState<(typeof PANEL_TABS)[number]>("Permissions");
-  const [perm, setPerm] = useState(true);
-  const toggle = () =>
-    upd.mutate(
-      { id: x.id, enabled: !x.on },
-      { onSuccess: () => toast.success(`${x.name} ${x.on ? "disconnected" : "connected"}.`) },
-    );
   const perms = x.social
     ? ["Read posts and stats", "Publish posts you approve", "Read and reply to comments"]
     : x.group === "AI models"
@@ -68,7 +59,7 @@ export function Panel({
         options={PANEL_TABS.map((t) => ({ value: t, label: t }))}
       />
       {tab === "Permissions" &&
-        perms.map((t, i) => (
+        perms.map((t) => (
           <div
             key={t}
             className="flex items-center gap-2.5 text-[13px]"
@@ -79,13 +70,6 @@ export function Panel({
               className="text-green"
             />
             <span className="flex-1">{t}</span>
-            {i === 2 && (
-              <Toggle
-                label={t}
-                checked={perm}
-                onChange={setPerm}
-              />
-            )}
           </div>
         ))}
       {tab === "Settings" && (
@@ -103,27 +87,15 @@ export function Panel({
             />
           </div>
           <span className="text-xs text-t3">
-            {x.on ? "Connected by Arya" : "Not connected yet"}
+            {x.on ? (x.note ?? "Connected") : "Not connected yet"}
           </span>
         </>
       )}
-      {tab === "Logs" &&
-        (x.on
-          ? [
-              ["Synced", "2 min ago"],
-              ["Used by agent", "1 h ago"],
-              ["Connected", "Nov 2"],
-            ]
-          : [["No activity", ""]]
-        ).map(([t, w]) => (
-          <div
-            key={t}
-            className="flex text-[13px]"
-          >
-            <span className="flex-1">{t}</span>
-            <span className="text-t3">{w}</span>
-          </div>
-        ))}
+      {tab === "Logs" && (
+        <span className="text-[13px] text-t3">
+          Activity for this connection is not recorded yet.
+        </span>
+      )}
       {x.social ? (
         x.on && x.accountId ? (
           <Button
@@ -141,22 +113,8 @@ export function Panel({
             Connect {x.name}
           </Button>
         )
-      ) : x.on ? (
-        <Button
-          icon="close"
-          className="text-red"
-          onClick={toggle}
-        >
-          Disconnect
-        </Button>
       ) : (
-        <Button
-          variant="primary"
-          icon="plug"
-          onClick={toggle}
-        >
-          Connect
-        </Button>
+        <Connector x={x} />
       )}
       {detailLink && (
         <Link

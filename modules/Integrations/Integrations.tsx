@@ -151,13 +151,7 @@ export function IntegrationDetail({ id }: { id: string }) {
         backLabel="Integrations"
       />
     );
-  const rows = x.on
-    ? [
-        ["Today 14:02", "Wrote caption for Corn snake", "Agent"],
-        ["Today 11:40", "Synced", "System"],
-        ["Yesterday", "Draft script, 142 words", "Arya"],
-      ]
-    : [];
+  const rows: string[][] = [];
   return (
     <>
       <BackLink href="/integrations">Integrations</BackLink>

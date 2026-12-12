@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/icon/logo";
-import { signInUrl } from "@/lib/api/client";
+import { GoogleButton } from "@/components/auth/google-button";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -43,16 +43,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
               {error}
             </p>
           )}
-          <a
-            href={signInUrl()}
-            className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-s2 px-5 font-semibold transition hover:bg-s3 active:scale-[0.98]"
-          >
-            <Logo
-              name="GoogleDrive"
-              size={18}
-            />
-            Continue with Google
-          </a>
+          <GoogleButton />
           <span className="text-xs text-t3">Access is limited to Google accounts that have been added.</span>
         </div>
       </div>

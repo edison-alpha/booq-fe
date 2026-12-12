@@ -407,6 +407,7 @@ seed(() => ({
     description,
     enabled,
     note,
+    connect: "none",
   })),
   members: [
     {

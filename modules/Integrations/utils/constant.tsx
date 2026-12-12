@@ -3,6 +3,8 @@ export const LOGO: Record<string, string> = {
   elevenlabs: "ElevenLabs",
   openai: "OpenAI",
   gemini: "Gemini",
+  hermes: "MCP",
+  freetts: "ElevenLabs",
   googledrive: "GoogleDrive",
   notion: "Notion",
   slack: "Slack",

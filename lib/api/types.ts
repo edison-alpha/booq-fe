@@ -381,6 +381,38 @@ export interface Integration {
   description: string;
   enabled: boolean;
   note: string;
+  /** How it is connected from the app: with an API key, a service URL, Hermes accounts, or not yet possible. */
+  connect: "api_key" | "service_url" | "hermes" | "none";
+}
+
+export interface HermesAccount {
+  index: number;
+  label: string;
+  type: "oauth" | "api_key";
+}
+
+export interface HermesProvider {
+  id: string;
+  name: string;
+  kind: "oauth" | "api_key";
+  accounts: HermesAccount[];
+}
+
+export interface HermesStatus {
+  gateway: "online" | "offline" | "not_configured";
+  provider: string | null;
+  model: string | null;
+  providers: HermesProvider[];
+}
+
+export interface HermesLogin {
+  id: string;
+  provider: string;
+  status: "pending" | "done" | "failed";
+  url: string | null;
+  code: string | null;
+  needsCode: boolean;
+  error: string | null;
 }
 
 export const ROLES = ["Owner", "Admin", "Editor", "Reviewer"] as const;

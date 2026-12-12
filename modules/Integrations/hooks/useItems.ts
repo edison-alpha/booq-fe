@@ -27,6 +27,7 @@ export function useItems(): { items: Item[]; pending: boolean; error: Error | nu
     description: i.description,
     on: i.enabled,
     note: i.note,
+    connect: i.connect,
   }));
   return {
     items: [...social, ...rest],
